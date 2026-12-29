@@ -706,8 +706,18 @@ class GpxWriter {
         builder.element(
           tagName,
           nest: () {
+            // `@attributes` and `#text` are how the reader stores attributes
+            // and the text of an element that also has attributes or children.
             value.forEach((k, v) {
-              _writeElement(builder, k, v);
+              if (k == '@attributes' && v is Map) {
+                v.forEach((name, attribute) {
+                  _writeAttribute(builder, '$name', attribute);
+                });
+              } else if (k == '#text') {
+                builder.text('$v');
+              } else {
+                _writeElement(builder, '$k', v);
+              }
             });
           },
         );
