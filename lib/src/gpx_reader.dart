@@ -401,9 +401,7 @@ class GpxReader {
 
   Object? _readMap(Iterator<XmlEvent> iterator, String tagName) {
     final elm = iterator.current;
-    if (!(elm is XmlStartElementEvent &&
-        elm.name == tagName &&
-        !elm.isSelfClosing)) {
+    if (!(elm is XmlStartElementEvent && elm.name == tagName)) {
       return null;
     }
 
@@ -412,6 +410,9 @@ class GpxReader {
       valueMap['@attributes'] = <String, Object>{
         for (final attribute in elm.attributes) attribute.name: attribute.value,
       };
+    }
+    if (elm.isSelfClosing) {
+      return valueMap.isEmpty ? null : valueMap;
     }
     String? valueText;
     while (iterator.moveNext()) {

@@ -1,3 +1,8 @@
+## [Unreleased]
+
+* fix: attributes and text inside `<extensions>` are written back as such, not as `<@attributes>` and `<#text>` elements that made the output unreadable
+* fix: keep the attributes of self-closing elements inside `<extensions>`, such as Garmin `<gpxx:rpt lat lon/>`
+
 ## [2.5.0]
 
 * add `GpxCompatibilityMode.gpx11` for GPX 1.1 namespace/schema writer output
