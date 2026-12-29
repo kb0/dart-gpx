@@ -1,3 +1,7 @@
+## [Unreleased]
+
+* fix: an empty number or time element, such as `<ele></ele>`, is read as missing instead of throwing a `FormatException`
+
 ## [2.5.0]
 
 * add `GpxCompatibilityMode.gpx11` for GPX 1.1 namespace/schema writer output

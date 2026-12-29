@@ -357,18 +357,24 @@ class GpxReader {
   }
 
   double? _readDouble(Iterator<XmlEvent> iterator, String tagName) {
-    final doubleString = _readString(iterator, tagName);
+    final doubleString = _readValue(iterator, tagName);
     return doubleString != null ? double.parse(doubleString) : null;
   }
 
   int? _readInt(Iterator<XmlEvent> iterator, String tagName) {
-    final intString = _readString(iterator, tagName);
+    final intString = _readValue(iterator, tagName);
     return intString != null ? int.parse(intString) : null;
   }
 
   DateTime? _readDateTime(Iterator<XmlEvent> iterator, String tagName) {
-    final dateTimeString = _readString(iterator, tagName);
+    final dateTimeString = _readValue(iterator, tagName);
     return dateTimeString != null ? DateTime.parse(dateTimeString) : null;
+  }
+
+  /// The trimmed text of a number or a time, or `null` if there is none.
+  String? _readValue(Iterator<XmlEvent> iterator, String tagName) {
+    final value = _readString(iterator, tagName)?.trim();
+    return value == null || value.isEmpty ? null : value;
   }
 
   String? _readString(Iterator<XmlEvent> iterator, String tagName) {
